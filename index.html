@@ -142,6 +142,21 @@
   .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;}
   .slider img.show{opacity:1;}
   .slider .tag{position:absolute;bottom:16px;left:16px;background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;letter-spacing:.03em;}
+  .interest-line{font-size:17px !important;line-height:2 !important;color:var(--ink) !important;}
+  .interest{
+    font:inherit;color:var(--blush-deep);background:var(--card-blush);
+    border:1px solid var(--card-blush-line);border-radius:999px;
+    padding:2px 14px;margin:0 1px;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s,transform .2s;
+  }
+  .interest:hover{transform:translateY(-1px);border-color:var(--blush);}
+  .interest:focus-visible{outline:2px solid var(--blush-deep);outline-offset:2px;}
+  .interest[aria-pressed="true"]{background:var(--blush);border-color:var(--blush);color:#fff;}
+  .intro-grid p.interest-hint{margin-top:10px;font-size:12.5px;color:var(--ink-faint);}
+  .slider .slides{position:absolute;inset:0;}
+  .slider .dots{position:absolute;bottom:18px;right:16px;display:flex;gap:8px;}
+  .slider .dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer;box-shadow:0 0 0 1px rgba(58,51,48,.35);}
+  .slider .dots button.on{background:#fff;}
 
   /* ---------- Stats ---------- */
   .stats{background:linear-gradient(135deg, var(--card-blush), var(--card-powder));}
@@ -295,14 +310,14 @@
   <div class="wrap intro-grid reveal">
     <div>
       <h2>Who am I?</h2>
-      <p>I'm a 12th grader at JPIS, balancing rigorous academic research with hands-on community work. My focus sits at the intersection of neuroscience and psychology — I've spent the last two years reading, writing, and presenting on mental disorders, translating clinical research into ideas people outside a lab can actually use.</p>
-      <p>Outside the classroom, that same instinct for care shows up differently: I lead menstrual-health distribution drives across Rajasthan, write about children's and elders' mental health for two international publications, and perform Kathak — the classical dance form that taught me discipline long before research did.</p>
+      <p>I'm a 12th grader studying at Jayshree Periwal International School, Jaipur. My focus lies at the intersection of biology and psychology.</p>
+      <p class="interest-line">I'm Anya Thukral — a <button type="button" class="interest" data-key="research" aria-pressed="true">neuropsychology researcher</button>, <button type="button" class="interest" data-key="writing" aria-pressed="false">mental-health writer</button>, <button type="button" class="interest" data-key="kathak" aria-pressed="false">Kathak dancer</button>, <button type="button" class="interest" data-key="music" aria-pressed="false">vocalist</button>, <button type="button" class="interest" data-key="advocacy" aria-pressed="false">public-health advocate</button> and <button type="button" class="interest" data-key="craft" aria-pressed="false">craft curator</button>, working on turning brain science into ideas people outside a lab can actually use.</p>
+      <p class="interest-hint">Tap an interest to see it.</p>
     </div>
-    <div class="slider" id="introSlider">
-      <img class="show" src="https://placehold.co/760x950/f6ecec/3a3330?text=Research+%26+Presentations">
-      <img src="https://placehold.co/760x950/eaf1f6/3a3330?text=Suraksha+Field+Work">
-      <img src="https://placehold.co/760x950/c98a96/fbf6f0?text=Kathak+Performance">
-      <div class="tag">01 / 03 — swap for real photos</div>
+    <div class="slider" id="introSlider" aria-live="polite">
+      <div class="slides"></div>
+      <div class="tag"></div>
+      <div class="dots"></div>
     </div>
   </div>
 </section>
@@ -616,14 +631,76 @@
   menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  // Intro slider
-  const slides = document.querySelectorAll('#introSlider img');
-  let sIdx = 0;
-  setInterval(() => {
-    slides[sIdx].classList.remove('show');
-    sIdx = (sIdx + 1) % slides.length;
-    slides[sIdx].classList.add('show');
-  }, 3200);
+  // Interests -> photo panel (swap the placehold.co links for real photos, e.g. images/kathak-1.jpg)
+  const INTERESTS = {
+    research: { label: 'Neuropsychology research', photos: [
+      'https://placehold.co/760x950/f6ecec/3a3330?text=Research+1',
+      'https://placehold.co/760x950/eaf1f6/3a3330?text=Research+2',
+      'https://placehold.co/760x950/f0dee1/3a3330?text=Research+3' ] },
+    writing: { label: 'Mental-health writing', photos: [
+      'https://placehold.co/760x950/eaf1f6/3a3330?text=Writing+1',
+      'https://placehold.co/760x950/f6ecec/3a3330?text=Writing+2',
+      'https://placehold.co/760x950/dce7ee/3a3330?text=Writing+3' ] },
+    kathak: { label: 'Kathak', photos: [
+      'https://placehold.co/760x950/c98a96/fbf6f0?text=Kathak+1',
+      'https://placehold.co/760x950/b06975/fbf6f0?text=Kathak+2',
+      'https://placehold.co/760x950/e3c3c9/3a3330?text=Kathak+3' ] },
+    music: { label: 'Vocals and music', photos: [
+      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Music+1',
+      'https://placehold.co/760x950/6e93a9/fbf6f0?text=Music+2',
+      'https://placehold.co/760x950/dce7ee/3a3330?text=Music+3' ] },
+    advocacy: { label: 'Public-health advocacy', photos: [
+      'https://placehold.co/760x950/f0dee1/3a3330?text=Suraksha+1',
+      'https://placehold.co/760x950/c98a96/fbf6f0?text=Suraksha+2',
+      'https://placehold.co/760x950/eaf1f6/3a3330?text=Suraksha+3' ] },
+    craft: { label: 'Craft curation', photos: [
+      'https://placehold.co/760x950/e3c3c9/3a3330?text=Craft+1',
+      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Craft+2',
+      'https://placehold.co/760x950/f6ecec/3a3330?text=Craft+3' ] }
+  };
+  const panel = document.getElementById('introSlider');
+  const slidesEl = panel.querySelector('.slides');
+  const tagEl = panel.querySelector('.tag');
+  const dotsEl = panel.querySelector('.dots');
+  const interestBtns = document.querySelectorAll('.interest');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let curKey = null, curIdx = 0, timer = null;
+
+  function showPhoto(i) {
+    const data = INTERESTS[curKey];
+    curIdx = i;
+    slidesEl.querySelectorAll('img').forEach((img, n) => img.classList.toggle('show', n === i));
+    dotsEl.querySelectorAll('button').forEach((d, n) => d.classList.toggle('on', n === i));
+    tagEl.textContent = data.label + ' — ' + (i + 1) + ' / ' + data.photos.length;
+  }
+  function startTimer() {
+    clearInterval(timer);
+    if (reduceMotion) return;
+    timer = setInterval(() => showPhoto((curIdx + 1) % INTERESTS[curKey].photos.length), 3200);
+  }
+  function selectInterest(key) {
+    if (key === curKey) return;
+    curKey = key;
+    const data = INTERESTS[key];
+    slidesEl.innerHTML = '';
+    dotsEl.innerHTML = '';
+    data.photos.forEach((src, n) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Anya — ' + data.label + ', photo ' + (n + 1);
+      slidesEl.appendChild(img);
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Show photo ' + (n + 1));
+      d.addEventListener('click', () => { showPhoto(n); startTimer(); });
+      dotsEl.appendChild(d);
+    });
+    interestBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
+    showPhoto(0);
+    startTimer();
+  }
+  interestBtns.forEach(b => b.addEventListener('click', () => selectInterest(b.dataset.key)));
+  selectInterest('research');
 
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
