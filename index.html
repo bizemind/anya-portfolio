@@ -311,7 +311,7 @@
     <div>
       <h2>Who am I?</h2>
       <p>I'm a 12th grader studying at Jayshree Periwal International School, Jaipur. My focus lies at the intersection of biology and psychology.</p>
-      <p class="interest-line">I'm Anya Thukral — a <button type="button" class="interest" data-key="research" aria-pressed="true">neuropsychology researcher</button>, <button type="button" class="interest" data-key="writing" aria-pressed="false">mental-health writer</button>, <button type="button" class="interest" data-key="kathak" aria-pressed="false">Kathak dancer</button>, <button type="button" class="interest" data-key="music" aria-pressed="false">vocalist</button>, <button type="button" class="interest" data-key="advocacy" aria-pressed="false">public-health advocate</button> and <button type="button" class="interest" data-key="craft" aria-pressed="false">craft curator</button>, working on turning brain science into ideas people outside a lab can actually use.</p>
+      <p class="interest-line">Away from the textbooks, I'm usually giving my time to <button type="button" class="interest" data-key="service" aria-pressed="true">community service</button>, finding rhythm in <button type="button" class="interest" data-key="music" aria-pressed="false">music</button> and <button type="button" class="interest" data-key="kathak" aria-pressed="false">Kathak</button>, or making things by hand — <button type="button" class="interest" data-key="blockprint" aria-pressed="false">block printing</button>, <button type="button" class="interest" data-key="ceramics" aria-pressed="false">ceramics</button> and <button type="button" class="interest" data-key="embroidery" aria-pressed="false">embroidery</button>.</p>
       <p class="interest-hint">Tap an interest to see it.</p>
     </div>
     <div class="slider" id="introSlider" aria-live="polite">
@@ -633,30 +633,30 @@
 
   // Interests -> photo panel (swap the placehold.co links for real photos, e.g. images/kathak-1.jpg)
   const INTERESTS = {
-    research: { label: 'Neuropsychology research', photos: [
-      'https://placehold.co/760x950/f6ecec/3a3330?text=Research+1',
-      'https://placehold.co/760x950/eaf1f6/3a3330?text=Research+2',
-      'https://placehold.co/760x950/f0dee1/3a3330?text=Research+3' ] },
-    writing: { label: 'Mental-health writing', photos: [
-      'https://placehold.co/760x950/eaf1f6/3a3330?text=Writing+1',
-      'https://placehold.co/760x950/f6ecec/3a3330?text=Writing+2',
-      'https://placehold.co/760x950/dce7ee/3a3330?text=Writing+3' ] },
+    service: { label: 'Community service', photos: [
+      'https://placehold.co/760x950/f0dee1/3a3330?text=Service+1',
+      'https://placehold.co/760x950/c98a96/fbf6f0?text=Service+2',
+      'https://placehold.co/760x950/eaf1f6/3a3330?text=Service+3' ] },
+    music: { label: 'Music', photos: [
+      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Music+1',
+      'https://placehold.co/760x950/6e93a9/fbf6f0?text=Music+2',
+      'https://placehold.co/760x950/dce7ee/3a3330?text=Music+3' ] },
     kathak: { label: 'Kathak', photos: [
       'https://placehold.co/760x950/c98a96/fbf6f0?text=Kathak+1',
       'https://placehold.co/760x950/b06975/fbf6f0?text=Kathak+2',
       'https://placehold.co/760x950/e3c3c9/3a3330?text=Kathak+3' ] },
-    music: { label: 'Vocals and music', photos: [
-      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Music+1',
-      'https://placehold.co/760x950/6e93a9/fbf6f0?text=Music+2',
-      'https://placehold.co/760x950/dce7ee/3a3330?text=Music+3' ] },
-    advocacy: { label: 'Public-health advocacy', photos: [
-      'https://placehold.co/760x950/f0dee1/3a3330?text=Suraksha+1',
-      'https://placehold.co/760x950/c98a96/fbf6f0?text=Suraksha+2',
-      'https://placehold.co/760x950/eaf1f6/3a3330?text=Suraksha+3' ] },
-    craft: { label: 'Craft curation', photos: [
-      'https://placehold.co/760x950/e3c3c9/3a3330?text=Craft+1',
-      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Craft+2',
-      'https://placehold.co/760x950/f6ecec/3a3330?text=Craft+3' ] }
+    blockprint: { label: 'Block printing', photos: [
+      'https://placehold.co/760x950/e3c3c9/3a3330?text=Block+printing+1',
+      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Block+printing+2',
+      'https://placehold.co/760x950/f6ecec/3a3330?text=Block+printing+3' ] },
+    ceramics: { label: 'Ceramics', photos: [
+      'https://placehold.co/760x950/eaf1f6/3a3330?text=Ceramics+1',
+      'https://placehold.co/760x950/dce7ee/3a3330?text=Ceramics+2',
+      'https://placehold.co/760x950/f0dee1/3a3330?text=Ceramics+3' ] },
+    embroidery: { label: 'Embroidery', photos: [
+      'https://placehold.co/760x950/f6ecec/3a3330?text=Embroidery+1',
+      'https://placehold.co/760x950/c98a96/fbf6f0?text=Embroidery+2',
+      'https://placehold.co/760x950/6e93a9/fbf6f0?text=Embroidery+3' ] }
   };
   const panel = document.getElementById('introSlider');
   const slidesEl = panel.querySelector('.slides');
@@ -700,7 +700,7 @@
     startTimer();
   }
   interestBtns.forEach(b => b.addEventListener('click', () => selectInterest(b.dataset.key)));
-  selectInterest('research');
+  selectInterest('service');
 
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
