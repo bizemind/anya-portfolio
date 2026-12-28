@@ -565,11 +565,16 @@
       <div class="contact-detail"><div class="f-label">Location</div><div class="f-val">Jaipur, Rajasthan, India</div></div>
       <div class="contact-detail"><div class="f-label">School</div><div class="f-val">Jayshree Periwal International School</div></div>
     </div>
-    <form class="reveal" onsubmit="event.preventDefault(); this.reset(); alert('Placeholder form — connect to a form service to receive submissions.');">
-      <div class="field"><label for="name">Name</label><input id="name" type="text" required></div>
-      <div class="field"><label for="email">Email</label><input id="email" type="email" required></div>
-      <div class="field"><label for="msg">Message</label><textarea id="msg" rows="5" required></textarea></div>
-      <button type="submit" class="btn">Send Message</button>
+    <form class="reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="241f46e3-e7a2-49fe-9e23-ba14b2635b55">
+      <input type="hidden" name="subject" value="New message from anyathukral.in">
+      <input type="hidden" name="from_name" value="Anya Thukral — Portfolio">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+      <div class="field"><label for="msg">Message</label><textarea id="msg" name="message" rows="5" required></textarea></div>
+      <button type="submit" class="btn" id="contactBtn">Send Message</button>
+      <p id="formStatus" role="status" aria-live="polite" style="margin:0;font-size:14px;min-height:20px;"></p>
     </form>
   </div>
 </section>
@@ -629,6 +634,40 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.12 });
   revealEls.forEach(el => io.observe(el));
+
+  // Contact form → Web3Forms
+  const contactForm = document.getElementById('contactForm');
+  const contactBtn = document.getElementById('contactBtn');
+  const formStatus = document.getElementById('formStatus');
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    contactBtn.disabled = true;
+    const originalLabel = contactBtn.textContent;
+    contactBtn.textContent = 'Sending…';
+    formStatus.style.color = '';
+    formStatus.textContent = '';
+    try {
+      const res = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        contactForm.reset();
+        formStatus.style.color = '#4E7A5A';
+        formStatus.textContent = 'Thank you — your message has been sent.';
+      } else {
+        throw new Error(data.message || 'Request failed');
+      }
+    } catch (err) {
+      formStatus.style.color = '#B06975';
+      formStatus.textContent = 'Sorry, that did not go through. Please email me@anyathukral.in directly.';
+    } finally {
+      contactBtn.disabled = false;
+      contactBtn.textContent = originalLabel;
+    }
+  });
 
   // Stitched underline draw-in (respects reduced motion)
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
