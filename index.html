@@ -143,17 +143,6 @@
   .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;}
   .slider img.show{opacity:1;}
   .slider .tag{position:absolute;bottom:16px;left:16px;background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;letter-spacing:.03em;}
-  .interest-line{font-size:17px !important;line-height:2 !important;color:var(--ink) !important;}
-  .interest{
-    font:inherit;color:var(--blush-deep);background:var(--card-blush);
-    border:1px solid var(--card-blush-line);border-radius:999px;
-    padding:2px 14px;margin:0 1px;cursor:pointer;
-    transition:background .2s,color .2s,border-color .2s,transform .2s;
-  }
-  .interest:hover{transform:translateY(-1px);border-color:var(--blush);}
-  .interest:focus-visible{outline:2px solid var(--blush-deep);outline-offset:2px;}
-  .interest[aria-pressed="true"]{background:var(--blush);border-color:var(--blush);color:#fff;}
-  .intro-grid p.interest-hint{margin-top:10px;font-size:12.5px;color:var(--ink-faint);}
   .slider .slides{position:absolute;inset:0;}
   .slider .dots{position:absolute;bottom:18px;right:16px;display:flex;gap:8px;}
   .slider .dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer;box-shadow:0 0 0 1px rgba(58,51,48,.35);}
@@ -314,9 +303,8 @@
     <div>
       <h2>Who am I?</h2>
       <p>Hi! I'm Anya, a Grade 12 student at Jayshree Periwal International School, Jaipur. My academic focus is at the intersection of developmental psychology and neuroscience, specifically how our relationships, biological processes, and life experiences contribute to human behaviour.</p>
-      <p class="interest-line">Outside of this, I enjoy exploring different forms of art, from <button type="button" class="interest" data-key="music" aria-pressed="false">singing at events</button> and performing <button type="button" class="interest" data-key="kathak" aria-pressed="false">Kathak</button> on the local stage to creating things through traditional crafts like <button type="button" class="interest" data-key="blockprint" aria-pressed="false">block printing</button>, <button type="button" class="interest" data-key="ceramics" aria-pressed="false">ceramics</button>, and <button type="button" class="interest" data-key="embroidery" aria-pressed="false">embroidery</button>.</p>
-      <p class="interest-line">I also love working with people and being part of <button type="button" class="interest" data-key="service" aria-pressed="true">initiatives that bring communities together</button>. Whether it's organising an event, conducting a workshop, or leading a distribution drive, I'm drawn to experiences where I can collaborate and connect.</p>
-      <p class="interest-hint">Tap an interest to see it.</p>
+      <p>Outside of this, I enjoy exploring different forms of art, from singing at events and performing Kathak on the local stage to creating things through traditional crafts like block printing, ceramics, and embroidery.</p>
+      <p>I also love working with people and being part of initiatives that bring communities together. Whether it's organising an event, conducting a workshop, or leading a distribution drive, I'm drawn to experiences where I can collaborate and connect.</p>
     </div>
     <div class="slider" id="introSlider" aria-live="polite">
       <div class="slides"></div>
@@ -666,45 +654,36 @@
   const slidesEl = panel.querySelector('.slides');
   const tagEl = panel.querySelector('.tag');
   const dotsEl = panel.querySelector('.dots');
-  const interestBtns = document.querySelectorAll('.interest');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let curKey = null, curIdx = 0, timer = null;
+  // One slideshow of every interest's photos, in order. Add photos to INTERESTS above.
+  const SLIDES = [];
+  Object.values(INTERESTS).forEach(it => it.photos.forEach(src => SLIDES.push({ src, label: it.label })));
+  let curIdx = 0, timer = null;
 
   function showPhoto(i) {
-    const data = INTERESTS[curKey];
     curIdx = i;
     slidesEl.querySelectorAll('img').forEach((img, n) => img.classList.toggle('show', n === i));
     dotsEl.querySelectorAll('button').forEach((d, n) => d.classList.toggle('on', n === i));
-    tagEl.textContent = data.label + ' — ' + (i + 1) + ' / ' + data.photos.length;
+    tagEl.textContent = SLIDES[i].label;
   }
   function startTimer() {
     clearInterval(timer);
     if (reduceMotion) return;
-    timer = setInterval(() => showPhoto((curIdx + 1) % INTERESTS[curKey].photos.length), 3200);
+    timer = setInterval(() => showPhoto((curIdx + 1) % SLIDES.length), 3200);
   }
-  function selectInterest(key) {
-    if (key === curKey) return;
-    curKey = key;
-    const data = INTERESTS[key];
-    slidesEl.innerHTML = '';
-    dotsEl.innerHTML = '';
-    data.photos.forEach((src, n) => {
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = 'Anya — ' + data.label + ', photo ' + (n + 1);
-      slidesEl.appendChild(img);
-      const d = document.createElement('button');
-      d.type = 'button';
-      d.setAttribute('aria-label', 'Show photo ' + (n + 1));
-      d.addEventListener('click', () => { showPhoto(n); startTimer(); });
-      dotsEl.appendChild(d);
-    });
-    interestBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
-    showPhoto(0);
-    startTimer();
-  }
-  interestBtns.forEach(b => b.addEventListener('click', () => selectInterest(b.dataset.key)));
-  selectInterest('service');
+  SLIDES.forEach((sl, n) => {
+    const img = document.createElement('img');
+    img.src = sl.src;
+    img.alt = 'Anya — ' + sl.label;
+    slidesEl.appendChild(img);
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', 'Show photo ' + (n + 1));
+    d.addEventListener('click', () => { showPhoto(n); startTimer(); });
+    dotsEl.appendChild(d);
+  });
+  showPhoto(0);
+  startTimer();
 
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
