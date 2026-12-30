@@ -147,6 +147,8 @@
   .slider img.show,.slider video.show{opacity:1;}
   .slider .sound{position:absolute;top:14px;right:14px;display:none;background:rgba(255,255,255,.92);color:var(--ink);border:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;letter-spacing:.03em;}
   .slider .sound.on{display:block;}
+  .slider .playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--blush-deep);font-size:24px;padding-left:5px;cursor:pointer;display:none;box-shadow:0 6px 20px rgba(58,51,48,.25);}
+  .slider .playbtn.on{display:block;}
   .slider .tag{position:absolute;bottom:16px;left:16px;background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;letter-spacing:.03em;}
   .slider .slides{position:absolute;inset:0;}
   .slider .dots{position:absolute;bottom:18px;right:16px;display:flex;gap:8px;}
@@ -331,6 +333,7 @@
       <div class="slides"></div>
       <div class="tag"></div>
       <button class="sound" type="button" aria-label="Turn sound on or off">Sound off</button>
+      <button class="playbtn" type="button" aria-label="Play video">&#9654;</button>
       <div class="dots"></div>
     </div>
   </div>
@@ -731,19 +734,22 @@
   let curIdx = 0, timer = null;
 
   const soundBtn = panel.querySelector('.sound');
-  let muted = true;
+  const playBtn = panel.querySelector('.playbtn');
+  let muted = true, watchdog = null;
   const isVideo = src => /\.(mp4|webm|mov)$/i.test(src);
+  const curVideo = () => slidesEl.querySelector('video.show');
+  const syncPlayBtn = v => playBtn.classList.toggle('on', !!v && v.paused && !v.ended);
 
   function next() { showPhoto((curIdx + 1) % SLIDES.length); }
   function showPhoto(i) {
     curIdx = i;
-    clearInterval(timer);
+    clearInterval(timer); clearTimeout(watchdog);
     const items = slidesEl.children;
     for (let n = 0; n < items.length; n++) {
       const el = items[n], on = n === i;
       el.classList.toggle('show', on);
       if (el.tagName === 'VIDEO') {
-        if (on && !reduceMotion) { el.muted = muted; el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => {}); }
+        if (on) { el.muted = muted; try { el.currentTime = 0; } catch (e) {} }
         else { el.pause(); }
       }
     }
@@ -751,8 +757,18 @@
     tagEl.textContent = SLIDES[i].label;
     const vid = isVideo(SLIDES[i].src);
     soundBtn.classList.toggle('on', vid);
-    if (vid) { items[i].onended = () => { next(); }; }       // video plays to the end, then moves on
-    else { startTimer(); }
+    playBtn.classList.remove('on');
+    if (!vid) { startTimer(); return; }
+    const v = items[i];
+    if (reduceMotion) { syncPlayBtn(v); return; }          // wait for the visitor to press play
+    const p = v.play();
+    if (p && p.catch) p.catch(() => { if (curIdx === i) syncPlayBtn(v); });
+    // If it has not started after 5 s, show a Play button and move on after a further 6 s unless it is played
+    watchdog = setTimeout(() => {
+      if (curIdx !== i || (!v.paused && v.currentTime > 0)) return;
+      syncPlayBtn(v);
+      timer = setTimeout(next, 6000);
+    }, 5000);
   }
   function startTimer() {
     clearInterval(timer);
@@ -762,14 +778,29 @@
   soundBtn.addEventListener('click', () => {
     muted = !muted;
     soundBtn.textContent = muted ? 'Sound off' : 'Sound on';
-    const v = slidesEl.querySelector('video.show'); if (v) v.muted = muted;
+    const v = curVideo();
+    if (v) { v.muted = muted; if (v.paused) { clearTimeout(timer); const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
+  });
+  playBtn.addEventListener('click', () => {
+    const v = curVideo(); if (!v) return;
+    clearTimeout(timer); clearTimeout(watchdog);
+    muted = false; soundBtn.textContent = 'Sound on'; v.muted = false;
+    if (v.ended) { try { v.currentTime = 0; } catch (e) {} }
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
   });
   SLIDES.forEach((sl, n) => {
     let el;
     if (isVideo(sl.src)) {
       el = document.createElement('video');
-      el.src = sl.src; el.muted = true; el.playsInline = true; el.preload = 'metadata';
+      el.muted = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.playsInline = true;
+      el.preload = 'auto';
+      el.poster = sl.src.replace(/\.\w+$/, '-poster.webp');
+      el.src = sl.src;
       el.setAttribute('aria-label', 'Anya — ' + sl.label + ' (video)');
+      el.addEventListener('playing', () => { clearTimeout(watchdog); clearTimeout(timer); if (curIdx === n) playBtn.classList.remove('on'); });
+      el.addEventListener('pause', () => { if (curIdx === n) syncPlayBtn(el); });
+      el.addEventListener('ended', () => { if (curIdx === n) next(); });
+      el.addEventListener('error', () => { if (curIdx === n) next(); });
     } else {
       el = document.createElement('img');
       el.src = sl.src; el.alt = 'Anya — ' + sl.label;
