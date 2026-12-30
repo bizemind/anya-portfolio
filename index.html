@@ -139,6 +139,10 @@
   @media (max-width:860px){.intro-grid{grid-template-columns:1fr;gap:40px;}}
   .intro-grid h2{font-size:clamp(30px,4vw,44px);line-height:1.15;}
   .intro-grid p{margin-top:22px;color:var(--ink-soft);font-size:16px;line-height:1.75;max-width:480px;font-family:'Inter',sans-serif;}
+  .intro-photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;}
+  .intro-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .work-slider{aspect-ratio:21/9;margin-bottom:60px;}
+  @media (max-width:700px){.work-slider{aspect-ratio:4/3;margin-bottom:44px;}}
   .slider{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;}
   .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;}
   .slider img.show{opacity:1;}
@@ -319,11 +323,7 @@
       <p>Outside of this, I enjoy exploring different forms of art, from singing at events and performing Kathak on the local stage to creating things through traditional crafts like block printing, ceramics, and embroidery.</p>
       <p>I also love working with people and being part of initiatives that bring communities together. Whether it's organising an event, conducting a workshop, or leading a distribution drive, I'm drawn to experiences where I can collaborate and connect.</p>
     </div>
-    <div class="slider" id="introSlider" aria-live="polite">
-      <div class="slides"></div>
-      <div class="tag"></div>
-      <div class="dots"></div>
-    </div>
+    <div class="intro-photo"><img src="https://placehold.co/760x950/f0dee1/3a3330?text=Photo" alt="Anya"></div>
   </div>
 </section>
 
@@ -363,6 +363,11 @@
     <div class="section-head reveal">
       <h2>This is my work</h2>
       <p>This is where my interests come together. Take a look at my projects, initiatives, and creative pursuits.</p>
+    </div>
+    <div class="slider work-slider reveal" id="workSlider" aria-live="polite">
+      <div class="slides"></div>
+      <div class="tag"></div>
+      <div class="dots"></div>
     </div>
     <h3 class="focus-group">Community service and leadership</h3>
     <div class="focus-grid three-up reveal">
@@ -695,31 +700,31 @@
   // Interests -> photo panel (swap the placehold.co links for real photos, e.g. images/kathak-1.jpg)
   const INTERESTS = {
     service: { label: 'Community service', photos: [
-      'https://placehold.co/760x950/f0dee1/3a3330?text=Service+1',
-      'https://placehold.co/760x950/c98a96/fbf6f0?text=Service+2',
-      'https://placehold.co/760x950/eaf1f6/3a3330?text=Service+3' ] },
+      'https://placehold.co/1400x620/f0dee1/3a3330?text=Service+1',
+      'https://placehold.co/1400x620/c98a96/fbf6f0?text=Service+2',
+      'https://placehold.co/1400x620/eaf1f6/3a3330?text=Service+3' ] },
     music: { label: 'Music', photos: [
-      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Music+1',
-      'https://placehold.co/760x950/6e93a9/fbf6f0?text=Music+2',
-      'https://placehold.co/760x950/dce7ee/3a3330?text=Music+3' ] },
+      'https://placehold.co/1400x620/8fb0c4/fbf6f0?text=Music+1',
+      'https://placehold.co/1400x620/6e93a9/fbf6f0?text=Music+2',
+      'https://placehold.co/1400x620/dce7ee/3a3330?text=Music+3' ] },
     kathak: { label: 'Kathak', photos: [
-      'https://placehold.co/760x950/c98a96/fbf6f0?text=Kathak+1',
-      'https://placehold.co/760x950/b06975/fbf6f0?text=Kathak+2',
-      'https://placehold.co/760x950/e3c3c9/3a3330?text=Kathak+3' ] },
+      'https://placehold.co/1400x620/c98a96/fbf6f0?text=Kathak+1',
+      'https://placehold.co/1400x620/b06975/fbf6f0?text=Kathak+2',
+      'https://placehold.co/1400x620/e3c3c9/3a3330?text=Kathak+3' ] },
     blockprint: { label: 'Block printing', photos: [
-      'https://placehold.co/760x950/e3c3c9/3a3330?text=Block+printing+1',
-      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Block+printing+2',
-      'https://placehold.co/760x950/f6ecec/3a3330?text=Block+printing+3' ] },
+      'https://placehold.co/1400x620/e3c3c9/3a3330?text=Block+printing+1',
+      'https://placehold.co/1400x620/8fb0c4/fbf6f0?text=Block+printing+2',
+      'https://placehold.co/1400x620/f6ecec/3a3330?text=Block+printing+3' ] },
     ceramics: { label: 'Ceramics', photos: [
-      'https://placehold.co/760x950/eaf1f6/3a3330?text=Ceramics+1',
-      'https://placehold.co/760x950/dce7ee/3a3330?text=Ceramics+2',
-      'https://placehold.co/760x950/f0dee1/3a3330?text=Ceramics+3' ] },
+      'https://placehold.co/1400x620/eaf1f6/3a3330?text=Ceramics+1',
+      'https://placehold.co/1400x620/dce7ee/3a3330?text=Ceramics+2',
+      'https://placehold.co/1400x620/f0dee1/3a3330?text=Ceramics+3' ] },
     embroidery: { label: 'Embroidery', photos: [
-      'https://placehold.co/760x950/f6ecec/3a3330?text=Embroidery+1',
-      'https://placehold.co/760x950/c98a96/fbf6f0?text=Embroidery+2',
-      'https://placehold.co/760x950/6e93a9/fbf6f0?text=Embroidery+3' ] }
+      'https://placehold.co/1400x620/f6ecec/3a3330?text=Embroidery+1',
+      'https://placehold.co/1400x620/c98a96/fbf6f0?text=Embroidery+2',
+      'https://placehold.co/1400x620/6e93a9/fbf6f0?text=Embroidery+3' ] }
   };
-  const panel = document.getElementById('introSlider');
+  const panel = document.getElementById('workSlider');
   const slidesEl = panel.querySelector('.slides');
   const tagEl = panel.querySelector('.tag');
   const dotsEl = panel.querySelector('.dots');
