@@ -143,8 +143,10 @@
   .intro-grid h2{font-size:clamp(30px,4vw,44px);line-height:1.15;}
   .intro-grid p{margin-top:22px;color:var(--ink-soft);font-size:16px;line-height:1.75;max-width:480px;font-family:'Inter',sans-serif;}
   .slider{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;}
-  .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;}
-  .slider img.show{opacity:1;}
+  .slider img,.slider video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;}
+  .slider img.show,.slider video.show{opacity:1;}
+  .slider .sound{position:absolute;top:14px;right:14px;display:none;background:rgba(255,255,255,.92);color:var(--ink);border:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;letter-spacing:.03em;}
+  .slider .sound.on{display:block;}
   .slider .tag{position:absolute;bottom:16px;left:16px;background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;letter-spacing:.03em;}
   .slider .slides{position:absolute;inset:0;}
   .slider .dots{position:absolute;bottom:18px;right:16px;display:flex;gap:8px;}
@@ -326,6 +328,7 @@
     <div class="slider" id="introSlider" aria-live="polite">
       <div class="slides"></div>
       <div class="tag"></div>
+      <button class="sound" type="button" aria-label="Turn sound on or off">Sound off</button>
       <div class="dots"></div>
     </div>
   </div>
@@ -702,9 +705,8 @@
       'images/community-pads.webp',
       'images/community-cleanup.webp' ] },
     music: { label: 'Music', photos: [
-      'https://placehold.co/760x950/8fb0c4/fbf6f0?text=Music+1',
-      'https://placehold.co/760x950/6e93a9/fbf6f0?text=Music+2',
-      'https://placehold.co/760x950/dce7ee/3a3330?text=Music+3' ] },
+      'images/music-1.webp',
+      'images/music-video.mp4' ] },
     kathak: { label: 'Kathak', photos: [
       'https://placehold.co/760x950/c98a96/fbf6f0?text=Kathak+1',
       'https://placehold.co/760x950/b06975/fbf6f0?text=Kathak+2',
@@ -728,30 +730,58 @@
   Object.values(INTERESTS).forEach(it => it.photos.forEach(src => SLIDES.push({ src, label: it.label })));
   let curIdx = 0, timer = null;
 
+  const soundBtn = panel.querySelector('.sound');
+  let muted = true;
+  const isVideo = src => /\.(mp4|webm|mov)$/i.test(src);
+
+  function next() { showPhoto((curIdx + 1) % SLIDES.length); }
   function showPhoto(i) {
     curIdx = i;
-    slidesEl.querySelectorAll('img').forEach((img, n) => img.classList.toggle('show', n === i));
+    clearInterval(timer);
+    const items = slidesEl.children;
+    for (let n = 0; n < items.length; n++) {
+      const el = items[n], on = n === i;
+      el.classList.toggle('show', on);
+      if (el.tagName === 'VIDEO') {
+        if (on && !reduceMotion) { el.muted = muted; el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => {}); }
+        else { el.pause(); }
+      }
+    }
     dotsEl.querySelectorAll('button').forEach((d, n) => d.classList.toggle('on', n === i));
     tagEl.textContent = SLIDES[i].label;
+    const vid = isVideo(SLIDES[i].src);
+    soundBtn.classList.toggle('on', vid);
+    if (vid) { items[i].onended = () => { next(); }; }       // video plays to the end, then moves on
+    else { startTimer(); }
   }
   function startTimer() {
     clearInterval(timer);
-    if (reduceMotion) return;
-    timer = setInterval(() => showPhoto((curIdx + 1) % SLIDES.length), 3200);
+    if (reduceMotion || isVideo(SLIDES[curIdx].src)) return;
+    timer = setInterval(next, 3200);
   }
+  soundBtn.addEventListener('click', () => {
+    muted = !muted;
+    soundBtn.textContent = muted ? 'Sound off' : 'Sound on';
+    const v = slidesEl.querySelector('video.show'); if (v) v.muted = muted;
+  });
   SLIDES.forEach((sl, n) => {
-    const img = document.createElement('img');
-    img.src = sl.src;
-    img.alt = 'Anya — ' + sl.label;
-    slidesEl.appendChild(img);
+    let el;
+    if (isVideo(sl.src)) {
+      el = document.createElement('video');
+      el.src = sl.src; el.muted = true; el.playsInline = true; el.preload = 'metadata';
+      el.setAttribute('aria-label', 'Anya — ' + sl.label + ' (video)');
+    } else {
+      el = document.createElement('img');
+      el.src = sl.src; el.alt = 'Anya — ' + sl.label;
+    }
+    slidesEl.appendChild(el);
     const d = document.createElement('button');
     d.type = 'button';
-    d.setAttribute('aria-label', 'Show photo ' + (n + 1));
-    d.addEventListener('click', () => { showPhoto(n); startTimer(); });
+    d.setAttribute('aria-label', 'Show item ' + (n + 1));
+    d.addEventListener('click', () => { showPhoto(n); });
     dotsEl.appendChild(d);
   });
   showPhoto(0);
-  startTimer();
 
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
