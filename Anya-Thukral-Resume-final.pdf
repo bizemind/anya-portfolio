@@ -2,25 +2,32 @@
 %‚„œ”
 1 0 obj
 <<
-/Type /Catalog
-/Pages 2 0 R
+/Producer (pypdf)
+/Title (Anya Thukral \055 Resume)
+/Author (Anya Thukral)
 >>
 endobj
 2 0 obj
 <<
 /Type /Pages
 /Count 1
-/Kids [ 3 0 R ]
+/Kids [ 4 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/Contents 4 0 R
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Contents 8 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
 /Font <<
-/F1 5 0 R
-/F1-0 5 0 R
+/F1 6 0 R
+/F1-0 6 0 R
 /F2 7 0 R
 >>
 /ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
@@ -33,190 +40,7 @@ endobj
 /Parent 2 0 R
 >>
 endobj
-4 0 obj
-<<
-/Length 6810
->>
-stream
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 50.64 729.44 cm
-q
-.094118 .164706 .227451 rg
-BT 1 0 0 1 0 3 Tm /F2 19 Tf 22 TL 195.1775 0 Td (Anya Thukral) Tj T* -195.1775 0 Td ET
-Q
-Q
-q
-1 0 0 1 50.64 717.44 cm
-q
-BT 1 0 0 1 0 1.5 Tm 10 TL /F1 8.5 Tf .290196 .333333 .376471 rg (Jaipur, India) Tj ( ) Tj ( ) Tj (|) Tj ( ) Tj ( ) Tj 0 0 0 rg (me@anyathukral.in) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 709.74 cm
-q
-.7 w
-1 J
-.603922 .666667 .705882 RG
-n 0 0 m 510.72 0 l S
-Q
-Q
-q
-1 0 0 1 50.64 693.74 cm
-q
-.141176 .290196 .384314 rg
-BT 1 0 0 1 0 1.5 Tm /F2 9.5 Tf 11 TL (ACADEMIC PROFILE) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 677.54 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 1.8 Tm /F2 8.4 Tf 10.2 TL (IB Diploma Candidate, JPIS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 661.34 cm
-q
-BT 1 0 0 1 0 1.8 Tm 10.2 TL /F1 8.4 Tf 0 0 0 rg (HL: Biology, Psychology, English) Tj ( ) Tj ( ) Tj (|) Tj ( ) Tj ( ) Tj (SL: Mathematics AA, Chemistry, French ab initio) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 645.14 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 1.8 Tm /F1 8.4 Tf 10.2 TL (Student Council Member, 2025\2262026) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 629.14 cm
-q
-BT 1 0 0 1 0 1.5 Tm 11 TL /F2 9.5 Tf .141176 .290196 .384314 rg (PUBLIC HEALTH & MENTAL HEALTH PROGRAMS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 603.74 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Participant, CDC Museum Disease Detective Camp) Tj /F1 8.2 Tf ( \227 Explored epidemiology and public health through disease-outbreak) Tj T* 7 0 Td (investigation, data analysis, laboratory activities, and public-health communication.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 578.34 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Participant, Fortis National Mental Health Program / Adayu) Tj /F1 8.2 Tf ( \227 Completed a one-week clinical psychology internship program, gaining) Tj T* 7 0 Td (exposure to clinical psychology and mental-health practice under professional guidance.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 562.34 cm
-q
-.141176 .290196 .384314 rg
-BT 1 0 0 1 0 1.5 Tm /F2 9.5 Tf 11 TL (ACHIEVEMENTS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 546.64 cm
-q
-BT 1 0 0 1 10 1.5 Tm -7 0 Td -0.044183 Tw 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Academic Award \227 Chemistry Topper) Tj /F1 8.2 Tf ( \227 Ranked first in the Grade 11 cohort of 290 students in the final Chemistry examination \(2026\).) Tj T* 0 Tw 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 50.64 530.94 cm
-q
-BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Co-curricular Award) Tj /F1 8.2 Tf ( \227 Grade 11 \(2026\).) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 50.64 505.54 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (3rd Place Global Winner, UCLA Healthcare Competition) Tj /F1 8.2 Tf ( \227 Designed a protein-alternative pitch deck for Nestl\351 integrating biology,) Tj T* 7 0 Td (sustainability, and market strategy \(December 7, 2025\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 480.14 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (1st Place, InPsych Competition, St. Xavier\222s College) Tj /F1 8.2 Tf ( \227 Led a team presenting a theoretical psychological-disorder model against) Tj T* 7 0 Td (college-level competitors \(November 27, 2025\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 454.74 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (2nd Place, Interschool French Music Competition) Tj /F1 8.2 Tf ( \227 Hosted by Maharaja Sawai Bhawani Singh School, Jaipur; combined vocal) Tj T* 7 0 Td (performance with French-language learning \(July 14, 2025\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 438.74 cm
-q
-BT 1 0 0 1 0 1.5 Tm 11 TL /F2 9.5 Tf .141176 .290196 .384314 rg (LEADERSHIP & INITIATIVE) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 413.34 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Content Head, Plastic2Build) Tj /F1 8.2 Tf ( \(18+ global locations\) \227 Leads all content, including reports and proposals; contributed to the Harvard) Tj T* 7 0 Td (Undergraduate Clean Energy Group competition, where the team was a semifinalist \(since 2023\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 387.94 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (President, Suraksha) Tj /F1 8.2 Tf ( \227 Leads menstrual-health distribution drives in partnership with the Government of Rajasthan, contributing to) Tj T* 7 0 Td (100,000+ sanitary pads distributed, 10,000+ girls educated, and 100+ volunteers trained. Volunteer since 2023; President since 2026.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 362.54 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (President, Humans of JPIS) Tj /F1 8.2 Tf ( \227 Leads a journalism platform producing written features and podcasts to strengthen the school community) Tj T* 7 0 Td (\(member since 2023; President since 2025\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 346.54 cm
-q
-BT 1 0 0 1 0 1.5 Tm 11 TL /F2 9.5 Tf .141176 .290196 .384314 rg (WRITING, CREATIVE & PROFESSIONAL EXPERIENCE) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 330.84 cm
-q
-BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Content Writer, SOAR \(Atlanta\)) Tj /F1 8.2 Tf ( \227 Researched and wrote about children\222s mental-health topics \(2025\).) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 50.64 315.14 cm
-q
-BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Writer, RememberingHope) Tj /F1 8.2 Tf ( \227 Researched and wrote about Alzheimer\222s societal and economic impact \(2024\).) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 50.64 280.04 cm
-q
-BT 1 0 0 1 10 20.9 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Workshop Curator, Creatis) Tj /F1 8.2 Tf ( \227 Curates block-printing workshops; developed the \223Ask Creatis\224 chatbot, which has evolved into a mobile) Tj T* 7 0 Td (workshop app combining live colour ordering with a narrated audio guide for block-printing and embroidery workshop participants \(since) Tj T* (2024\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 254.64 cm
-q
-BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Music & French Workshop Leader) Tj /F1 8.2 Tf ( \227 Led 2+ French workshops using songs and videos to improve language retention among middle) Tj T* 7 0 Td (school students.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 50.64 238.94 cm
-q
-BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Lead Vocalist, Student Band) Tj /F1 8.2 Tf ( \227 Performs at school functions, events, and competitions.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 50.64 223.24 cm
-q
-BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Kathak) Tj /F1 8.2 Tf ( \227 Five years of training and city-level performances \(2019\2262024\).) Tj T* 7 0 Td ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-5 0 obj
+6 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -236,28 +60,204 @@ endobj
 endobj
 8 0 obj
 <<
-/Producer (pypdf)
-/Title (Anya Thukral \055 Resume)
-/Author (Anya Thukral)
+/Length 6807
 >>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 50.64 722.80 cm
+q
+.094118 .164706 .227451 rg
+BT 1 0 0 1 0 3 Tm /F2 19 Tf 22 TL 195.1775 0 Td (Anya Thukral) Tj T* -195.1775 0 Td ET
+Q
+Q
+q
+1 0 0 1 50.64 710.80 cm
+q
+BT 1 0 0 1 0 1.5 Tm 10 TL /F1 8.5 Tf .290196 .333333 .376471 rg (Jaipur, India) Tj ( ) Tj ( ) Tj (|) Tj ( ) Tj ( ) Tj 0 0 0 rg (me@anyathukral.in) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 703.10 cm
+q
+.7 w
+1 J
+.603922 .666667 .705882 RG
+n 0 0 m 510.72 0 l S
+Q
+Q
+q
+1 0 0 1 50.64 667.60 cm
+q
+.141176 .290196 .384314 rg
+BT 1 0 0 1 0 1.5 Tm /F2 9.5 Tf 11 TL (ACADEMIC PROFILE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 651.40 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.8 Tm /F2 8.4 Tf 10.2 TL (IB Diploma Candidate, JPIS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 630.33 cm
+q
+BT 1 0 0 1 0 1.8 Tm 10.2 TL /F1 8.4 Tf 0 0 0 rg (HL: Biology, Psychology, English) Tj ( ) Tj ( ) Tj (|) Tj ( ) Tj ( ) Tj (SL: Mathematics AA, Chemistry, French ab initio) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 609.26 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.8 Tm /F1 8.4 Tf 10.2 TL (Student Council Member, 2025\2262026) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 573.76 cm
+q
+BT 1 0 0 1 0 1.5 Tm 11 TL /F2 9.5 Tf .141176 .290196 .384314 rg (PUBLIC HEALTH & MENTAL HEALTH PROGRAMS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 548.36 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Participant, CDC Museum Disease Detective Camp) Tj /F1 8.2 Tf ( \227 Explored epidemiology and public health through disease-outbreak) Tj T* 7 0 Td (investigation, data analysis, laboratory activities, and public-health communication.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 518.08 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Participant, Fortis National Mental Health Program / Adayu) Tj /F1 8.2 Tf ( \227 Completed a one-week clinical psychology internship program, gaining) Tj T* 7 0 Td (exposure to clinical psychology and mental-health practice under professional guidance.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 482.59 cm
+q
+.141176 .290196 .384314 rg
+BT 1 0 0 1 0 1.5 Tm /F2 9.5 Tf 11 TL (ACHIEVEMENTS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 466.89 cm
+q
+BT 1 0 0 1 10 1.5 Tm -7 0 Td -0.044183 Tw 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Academic Award \227 Chemistry Topper) Tj /F1 8.2 Tf ( \227 Ranked first in the Grade 11 cohort of 290 students in the final Chemistry examination \(2026\).) Tj T* 0 Tw 7 0 Td ET
+Q
+Q
+q
+1 0 0 1 50.64 446.31 cm
+q
+BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Co-curricular Award) Tj /F1 8.2 Tf ( \227 Grade 11 \(2026\).) Tj T* 7 0 Td ET
+Q
+Q
+q
+1 0 0 1 50.64 416.04 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (3rd Place Global Winner, UCLA Healthcare Competition) Tj /F1 8.2 Tf ( \227 Designed a protein-alternative pitch deck for Nestl\351 integrating biology,) Tj T* 7 0 Td (sustainability, and market strategy \(December 7, 2025\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 385.77 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (1st Place, InPsych Competition, St. Xavier\222s College) Tj /F1 8.2 Tf ( \227 Led a team presenting a theoretical psychological-disorder model against) Tj T* 7 0 Td (college-level competitors \(November 27, 2025\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 355.49 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (2nd Place, Interschool French Music Competition) Tj /F1 8.2 Tf ( \227 Hosted by Maharaja Sawai Bhawani Singh School, Jaipur; combined vocal) Tj T* 7 0 Td (performance with French-language learning \(July 14, 2025\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 320.00 cm
+q
+BT 1 0 0 1 0 1.5 Tm 11 TL /F2 9.5 Tf .141176 .290196 .384314 rg (LEADERSHIP & INITIATIVE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 294.60 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Content Head, Plastic2Build) Tj /F1 8.2 Tf ( \(18+ global locations\) \227 Leads all content, including reports and proposals; contributed to the Harvard) Tj T* 7 0 Td (Undergraduate Clean Energy Group competition, where the team was a semifinalist \(since 2023\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 264.32 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (President, Suraksha) Tj /F1 8.2 Tf ( \227 Leads menstrual-health distribution drives in partnership with the Government of Rajasthan, contributing to) Tj T* 7 0 Td (100,000+ sanitary pads distributed, 10,000+ girls educated, and 100+ volunteers trained. Volunteer since 2023; President since 2026.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 234.05 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (President, Humans of JPIS) Tj /F1 8.2 Tf ( \227 Leads a journalism platform producing written features and podcasts to strengthen the school community) Tj T* 7 0 Td (\(member since 2023; President since 2025\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 198.55 cm
+q
+BT 1 0 0 1 0 1.5 Tm 11 TL /F2 9.5 Tf .141176 .290196 .384314 rg (WRITING, CREATIVE & PROFESSIONAL EXPERIENCE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 182.85 cm
+q
+BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Content Writer, SOAR \(Atlanta\)) Tj /F1 8.2 Tf ( \227 Researched and wrote about children\222s mental-health topics \(2025\).) Tj T* 7 0 Td ET
+Q
+Q
+q
+1 0 0 1 50.64 162.28 cm
+q
+BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Writer, RememberingHope) Tj /F1 8.2 Tf ( \227 Researched and wrote about Alzheimer\222s societal and economic impact \(2024\).) Tj T* 7 0 Td ET
+Q
+Q
+q
+1 0 0 1 50.64 122.30 cm
+q
+BT 1 0 0 1 10 20.9 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Workshop Curator, Creatis) Tj /F1 8.2 Tf ( \227 Curates block-printing workshops; developed the \223Ask Creatis\224 chatbot, which has evolved into a mobile) Tj T* 7 0 Td (workshop app combining live colour ordering with a narrated audio guide for block-printing and embroidery workshop participants \(since) Tj T* (2024\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 92.03 cm
+q
+BT 1 0 0 1 10 11.2 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Music & French Workshop Leader) Tj /F1 8.2 Tf ( \227 Led 2+ French workshops using songs and videos to improve language retention among middle) Tj T* 7 0 Td (school students.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 71.45 cm
+q
+BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Lead Vocalist, Student Band) Tj /F1 8.2 Tf ( \227 Performs at school functions, events, and competitions.) Tj T* 7 0 Td ET
+Q
+Q
+q
+1 0 0 1 50.64 50.88 cm
+q
+BT 1 0 0 1 10 1.5 Tm -7 0 Td 9.7 TL /F1 8.2 Tf 0 0 0 rg (\177) Tj (  ) Tj /F2 8.2 Tf (Kathak) Tj /F1 8.2 Tf ( \227 Five years of training and city-level performances \(2019\2262024\).) Tj T* 7 0 Td ET
+Q
+Q
+ 
+
+Q
+
+endstream
 endobj
 xref
 0 9
-0000000006 65535 f 
+0000000005 65535 f 
 0000000015 00000 n 
-0000000064 00000 n 
-0000000123 00000 n 
-0000000356 00000 n 
-0000007218 00000 n 
+0000000111 00000 n 
+0000000170 00000 n 
+0000000219 00000 n 
 0000000000 00001 f 
-0000007325 00000 n 
-0000007437 00000 n 
+0000000452 00000 n 
+0000000559 00000 n 
+0000000671 00000 n 
 trailer
 <<
 /Size 9
-/Root 1 0 R
-/Info 8 0 R
+/Root 3 0 R
+/Info 1 0 R
 >>
 startxref
-7533
+7530
 %%EOF
