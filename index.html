@@ -208,7 +208,8 @@
   .gallery-strip figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;line-height:1.3;padding:7px 12px;border-radius:999px;letter-spacing:.02em;}
   .gallery-strip img{height:340px;width:auto;flex:0 0 auto;border-radius:var(--radius);}
   .gallery-strip video{height:340px;aspect-ratio:4/5;width:auto;object-fit:cover;flex:0 0 auto;border-radius:var(--radius);display:block;background:#000;}
-  .gallery-strip figure.vid figcaption{top:12px;bottom:auto;}
+  .gallery-strip video{cursor:pointer;}
+  .gallery-strip .vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--blush-deep);font-size:22px;padding-left:4px;cursor:pointer;box-shadow:0 6px 20px rgba(58,51,48,.25);}
   @media (max-width:600px){.gallery-strip img,.gallery-strip video{height:230px;}}
 
   /* ---------- Achievements ---------- */
@@ -492,7 +493,7 @@
       <figure><img src="images/community-pads.webp" alt="Anya at a sanitary pad distribution drive" loading="lazy"><figcaption>Community service</figcaption></figure>
       <figure><img src="images/community-cleanup.webp" alt="Anya at a plastic clean-up drive" loading="lazy"><figcaption>Community service</figcaption></figure>
       <figure><img src="images/music-1.webp" alt="Anya singing on stage" loading="lazy"><figcaption>Music</figcaption></figure>
-      <figure class="vid"><video controls playsinline preload="metadata" poster="images/music-video-poster.webp" src="images/music-video.mp4" aria-label="Anya performing music (video)"></video><figcaption>Music</figcaption></figure>
+      <figure class="vid"><video playsinline preload="metadata" poster="images/music-video-poster.webp" src="images/music-video.mp4" aria-label="Anya performing music (video)"></video><button class="vplay" type="button" aria-label="Play video">&#9654;</button><figcaption>Music</figcaption></figure>
       <figure><img src="images/kathak-1.webp" alt="Anya receiving a certificate after a Kathak performance" loading="lazy"><figcaption>Kathak</figcaption></figure>
       <figure><img src="images/blockprint-1.webp" alt="Anya block printing on green fabric" loading="lazy"><figcaption>Block printing</figcaption></figure>
       <figure><img src="images/blockprint-2.webp" alt="Block printed elephants on the workshop table" loading="lazy"><figcaption>Block printing</figcaption></figure>
@@ -742,6 +743,15 @@
       contactBtn.disabled = false;
       contactBtn.textContent = originalLabel;
     }
+  });
+
+  // Gallery video: tap to play (with sound) or pause
+  document.querySelectorAll('.gallery-strip figure.vid').forEach(f => {
+    const v = f.querySelector('video'), b = f.querySelector('.vplay');
+    const toggle = () => { if (v.paused) { v.muted = false; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { v.pause(); } };
+    b.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    v.addEventListener('play', () => { b.style.display = 'none'; });
+    ['pause', 'ended'].forEach(e => v.addEventListener(e, () => { b.style.display = ''; }));
   });
 
   // Stitched underline draw-in (respects reduced motion)
