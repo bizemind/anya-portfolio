@@ -209,6 +209,7 @@
   .gallery-strip img{height:340px;width:auto;flex:0 0 auto;border-radius:var(--radius);}
   .gallery-strip video{height:340px;aspect-ratio:4/5;width:auto;object-fit:cover;flex:0 0 auto;border-radius:var(--radius);display:block;background:#000;}
   .gallery-strip video{cursor:pointer;}
+  .gallery-strip figure.wide video{aspect-ratio:88/67;}
   .gallery-strip .vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--blush-deep);font-size:22px;padding-left:4px;cursor:pointer;box-shadow:0 6px 20px rgba(58,51,48,.25);}
   @media (max-width:600px){.gallery-strip img,.gallery-strip video{height:230px;}}
 
@@ -488,7 +489,7 @@
       <figure><img src="images/moment-cdc.webp" alt="Anya trying on a BSL-4 suit at the CDC" loading="lazy"><figcaption>CDC - Trying on the BSL-4 suit!</figcaption></figure>
       <figure><img src="images/moment-french-music.webp" alt="Anya holding the Eiffel Tower trophy from the French Music Competition" loading="lazy"><figcaption>French Music Competition</figcaption></figure>
       <figure><img src="images/moment-ftm.webp" alt="Anya during a FrenchThroughMusic workshop" loading="lazy"><figcaption>FrenchThroughMusic</figcaption></figure>
-      <figure><img src="images/moment-music.webp" alt="Anya singing" loading="lazy"><figcaption>Music</figcaption></figure>
+      <figure class="vid wide"><video playsinline preload="metadata" poster="images/music-video-2-poster.webp" src="images/music-video-2.mp4" aria-label="Anya singing with a guitarist (video)"></video><button class="vplay" type="button" aria-label="Play video">&#9654;</button><figcaption>Music</figcaption></figure>
       <figure><img src="images/moment-fortis.webp" alt="Anya at the Fortis internship" loading="lazy"><figcaption>Fortis Internship</figcaption></figure>
       <figure><img src="images/community-pads.webp" alt="Anya at a sanitary pad distribution drive" loading="lazy"><figcaption>Community service</figcaption></figure>
       <figure><img src="images/community-cleanup.webp" alt="Anya at a plastic clean-up drive" loading="lazy"><figcaption>Community service</figcaption></figure>
