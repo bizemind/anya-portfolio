@@ -142,18 +142,8 @@
   @media (max-width:860px){.intro-grid{grid-template-columns:1fr;gap:40px;}}
   .intro-grid h2{font-size:clamp(30px,4vw,44px);line-height:1.15;}
   .intro-grid p{margin-top:22px;color:var(--ink-soft);font-size:16px;line-height:1.75;max-width:480px;font-family:'Inter',sans-serif;}
-  .slider{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;}
-  .slider img,.slider video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;}
-  .slider img.show,.slider video.show{opacity:1;}
-  .slider .sound{position:absolute;top:14px;right:14px;display:none;background:rgba(255,255,255,.92);color:var(--ink);border:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;letter-spacing:.03em;}
-  .slider .sound.on{display:block;}
-  .slider .playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--blush-deep);font-size:24px;padding-left:5px;cursor:pointer;display:none;box-shadow:0 6px 20px rgba(58,51,48,.25);}
-  .slider .playbtn.on{display:block;}
-  .slider .tag{position:absolute;bottom:16px;left:16px;background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;letter-spacing:.03em;}
-  .slider .slides{position:absolute;inset:0;}
-  .slider .dots{position:absolute;bottom:18px;right:16px;display:flex;gap:8px;}
-  .slider .dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer;box-shadow:0 0 0 1px rgba(58,51,48,.35);}
-  .slider .dots button.on{background:#fff;}
+  .intro-photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;}
+  .intro-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;}
 
   /* ---------- Stats ---------- */
   .if-grid{display:grid;grid-template-columns:1.25fr 0.75fr;gap:64px;align-items:center;}
@@ -217,7 +207,9 @@
   .gallery-strip figure{position:relative;margin:0;flex:0 0 auto;}
   .gallery-strip figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;line-height:1.3;padding:7px 12px;border-radius:999px;letter-spacing:.02em;}
   .gallery-strip img{height:340px;width:auto;flex:0 0 auto;border-radius:var(--radius);}
-  @media (max-width:600px){.gallery-strip img{height:230px;}}
+  .gallery-strip video{height:340px;aspect-ratio:4/5;width:auto;object-fit:cover;flex:0 0 auto;border-radius:var(--radius);display:block;background:#000;}
+  .gallery-strip figure.vid figcaption{top:12px;bottom:auto;}
+  @media (max-width:600px){.gallery-strip img,.gallery-strip video{height:230px;}}
 
   /* ---------- Achievements ---------- */
   .ach-list{border-top:1px solid var(--line-strong);}
@@ -329,13 +321,7 @@
       <p>Outside of this, I enjoy exploring different forms of art, from singing at events and performing Kathak on the local stage to creating things through traditional crafts like block printing, ceramics, and embroidery.</p>
       <p>I also love working with people and being part of initiatives that bring communities together. Whether it's organising an event, conducting a workshop, or leading a distribution drive, I'm drawn to experiences where I can collaborate and connect.</p>
     </div>
-    <div class="slider" id="introSlider" aria-live="polite">
-      <div class="slides"></div>
-      <div class="tag"></div>
-      <button class="sound" type="button" aria-label="Turn sound on or off">Sound off</button>
-      <button class="playbtn" type="button" aria-label="Play video">&#9654;</button>
-      <div class="dots"></div>
-    </div>
+    <div class="intro-photo"><img src="images/anya-photo.webp" alt="Anya Thukral at the CDC" width="900" height="1200"></div>
   </div>
 </section>
 
@@ -503,6 +489,16 @@
       <figure><img src="images/moment-ftm.webp" alt="Anya during a FrenchThroughMusic workshop" loading="lazy"><figcaption>FrenchThroughMusic</figcaption></figure>
       <figure><img src="images/moment-music.webp" alt="Anya singing" loading="lazy"><figcaption>Music</figcaption></figure>
       <figure><img src="images/moment-fortis.webp" alt="Anya at the Fortis internship" loading="lazy"><figcaption>Fortis Internship</figcaption></figure>
+      <figure><img src="images/community-pads.webp" alt="Anya at a sanitary pad distribution drive" loading="lazy"><figcaption>Community service</figcaption></figure>
+      <figure><img src="images/community-cleanup.webp" alt="Anya at a plastic clean-up drive" loading="lazy"><figcaption>Community service</figcaption></figure>
+      <figure><img src="images/music-1.webp" alt="Anya singing on stage" loading="lazy"><figcaption>Music</figcaption></figure>
+      <figure class="vid"><video controls playsinline preload="metadata" poster="images/music-video-poster.webp" src="images/music-video.mp4" aria-label="Anya performing music (video)"></video><figcaption>Music</figcaption></figure>
+      <figure><img src="images/kathak-1.webp" alt="Anya receiving a certificate after a Kathak performance" loading="lazy"><figcaption>Kathak</figcaption></figure>
+      <figure><img src="images/blockprint-1.webp" alt="Anya block printing on green fabric" loading="lazy"><figcaption>Block printing</figcaption></figure>
+      <figure><img src="images/blockprint-2.webp" alt="Block printed elephants on the workshop table" loading="lazy"><figcaption>Block printing</figcaption></figure>
+      <figure><img src="images/ceramics-1.webp" alt="Anya throwing a pot on the wheel" loading="lazy"><figcaption>Ceramics</figcaption></figure>
+      <figure><img src="images/ceramics-2.webp" alt="A glazed ceramic turtle dish" loading="lazy"><figcaption>Ceramics</figcaption></figure>
+      <figure><img src="images/embroidery.webp" alt="Anya embroidering at a table" loading="lazy"><figcaption>Embroidery</figcaption></figure>
     </div>
   </div>
 </section>
@@ -706,115 +702,6 @@
   menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  // Interests -> photo panel (swap the placehold.co links for real photos, e.g. images/kathak-1.jpg)
-  const INTERESTS = {
-    service: { label: 'Community service', photos: [
-      'images/community-pads.webp',
-      'images/community-cleanup.webp' ] },
-    music: { label: 'Music', photos: [
-      'images/music-1.webp',
-      'images/music-video.mp4' ] },
-    kathak: { label: 'Kathak', photos: [
-      'images/kathak-1.webp' ] },
-    blockprint: { label: 'Block printing', photos: [
-      'images/blockprint-1.webp',
-      'images/blockprint-2.webp' ] },
-    ceramics: { label: 'Ceramics', photos: [
-      'images/ceramics-1.webp',
-      'images/ceramics-2.webp' ] },
-    embroidery: { label: 'Embroidery', photos: [
-      'images/embroidery.webp' ] }
-  };
-  const panel = document.getElementById('introSlider');
-  const slidesEl = panel.querySelector('.slides');
-  const tagEl = panel.querySelector('.tag');
-  const dotsEl = panel.querySelector('.dots');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // One slideshow of every interest's photos, in order. Add photos to INTERESTS above.
-  const SLIDES = [];
-  Object.values(INTERESTS).forEach(it => it.photos.forEach(src => SLIDES.push({ src, label: it.label })));
-  let curIdx = 0, timer = null;
-
-  const soundBtn = panel.querySelector('.sound');
-  const playBtn = panel.querySelector('.playbtn');
-  let muted = true, watchdog = null;
-  const isVideo = src => /\.(mp4|webm|mov)$/i.test(src);
-  const curVideo = () => slidesEl.querySelector('video.show');
-  const syncPlayBtn = v => playBtn.classList.toggle('on', !!v && v.paused && !v.ended);
-
-  function next() { showPhoto((curIdx + 1) % SLIDES.length); }
-  function showPhoto(i) {
-    curIdx = i;
-    clearInterval(timer); clearTimeout(watchdog);
-    const items = slidesEl.children;
-    for (let n = 0; n < items.length; n++) {
-      const el = items[n], on = n === i;
-      el.classList.toggle('show', on);
-      if (el.tagName === 'VIDEO') {
-        if (on) { el.muted = muted; try { el.currentTime = 0; } catch (e) {} }
-        else { el.pause(); }
-      }
-    }
-    dotsEl.querySelectorAll('button').forEach((d, n) => d.classList.toggle('on', n === i));
-    tagEl.textContent = SLIDES[i].label;
-    const vid = isVideo(SLIDES[i].src);
-    soundBtn.classList.toggle('on', vid);
-    playBtn.classList.remove('on');
-    if (!vid) { startTimer(); return; }
-    const v = items[i];
-    if (reduceMotion) { syncPlayBtn(v); return; }          // wait for the visitor to press play
-    const p = v.play();
-    if (p && p.catch) p.catch(() => { if (curIdx === i) syncPlayBtn(v); });
-    // If it has not started after 5 s, show a Play button and move on after a further 6 s unless it is played
-    watchdog = setTimeout(() => {
-      if (curIdx !== i || (!v.paused && v.currentTime > 0)) return;
-      syncPlayBtn(v);
-      timer = setTimeout(next, 6000);
-    }, 5000);
-  }
-  function startTimer() {
-    clearInterval(timer);
-    if (reduceMotion || isVideo(SLIDES[curIdx].src)) return;
-    timer = setInterval(next, 3200);
-  }
-  soundBtn.addEventListener('click', () => {
-    muted = !muted;
-    soundBtn.textContent = muted ? 'Sound off' : 'Sound on';
-    const v = curVideo();
-    if (v) { v.muted = muted; if (v.paused) { clearTimeout(timer); const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
-  });
-  playBtn.addEventListener('click', () => {
-    const v = curVideo(); if (!v) return;
-    clearTimeout(timer); clearTimeout(watchdog);
-    muted = false; soundBtn.textContent = 'Sound on'; v.muted = false;
-    if (v.ended) { try { v.currentTime = 0; } catch (e) {} }
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
-  });
-  SLIDES.forEach((sl, n) => {
-    let el;
-    if (isVideo(sl.src)) {
-      el = document.createElement('video');
-      el.muted = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.playsInline = true;
-      el.preload = 'auto';
-      el.poster = sl.src.replace(/\.\w+$/, '-poster.webp');
-      el.src = sl.src;
-      el.setAttribute('aria-label', 'Anya — ' + sl.label + ' (video)');
-      el.addEventListener('playing', () => { clearTimeout(watchdog); clearTimeout(timer); if (curIdx === n) playBtn.classList.remove('on'); });
-      el.addEventListener('pause', () => { if (curIdx === n) syncPlayBtn(el); });
-      el.addEventListener('ended', () => { if (curIdx === n) next(); });
-      el.addEventListener('error', () => { if (curIdx === n) next(); });
-    } else {
-      el = document.createElement('img');
-      el.src = sl.src; el.alt = 'Anya — ' + sl.label;
-    }
-    slidesEl.appendChild(el);
-    const d = document.createElement('button');
-    d.type = 'button';
-    d.setAttribute('aria-label', 'Show item ' + (n + 1));
-    d.addEventListener('click', () => { showPhoto(n); });
-    dotsEl.appendChild(d);
-  });
-  showPhoto(0);
 
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
